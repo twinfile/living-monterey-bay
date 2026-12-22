@@ -2,7 +2,7 @@
 
 Generated 2026-12-22 20:28 UTC by `npm run registry` from the registry files. Do not edit by hand; edit the registry.
 
-**32 sources investigated.** 29 integrated with no credentials, 3 integrated but waiting for a key, 0 baked into the city, 0 verified but not integrated, 0 restricted by terms or access, 0 unavailable, 0 rejected.
+**33 sources investigated.** 30 integrated with no credentials, 3 integrated but waiting for a key, 0 baked into the city, 0 verified but not integrated, 0 restricted by terms or access, 0 unavailable, 0 rejected.
 
 Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulated*. "Age" is how old the newest observation was when we last heard from the source. Full fields (endpoints, limits, licenses, caveats) are in the registry files and in the app under data sources.
 
@@ -26,6 +26,7 @@ Classes: *live*, *near-real-time*, *scheduled*, *historical*, *static*, *simulat
 | [Earthquakes](https://earthquake.usgs.gov/fdsnws/event/1/) | USGS | live | – | – | 0.29 s | US Government work, public domain | Small events can appear hours later, after review. |
 | [FIRMS fire detections](https://firms.modaps.eosdis.nasa.gov/) | NASA FIRMS | near-real-time | – | – | – | NASA FIRMS public data; credit NASA FIRMS | Satellite hotspots, not confirmed fires. Low-confidence hits are dropped. |
 | [Wildlife seen in the last 48 h](https://api.inaturalist.org/v2/docs/) | iNaturalist | near-real-time | – | – | 0.69 to 1.2 s | per observation, mostly CC BY-NC | People excluded by taxon. Positions rounded to 100 m, obscured ones to 0.1 degree and kept obscured. No observer names; photos only when CC… |
+| [Safecast air](https://safecast.org/) | Safecast / Blues Airnote | near-real-time | – | – | – | Safecast ingest CC BY-NC; Airnote CC0 | Pins appear only when a PM reading inside the city is newer than 14 days. The public Safecast ingest dump ends in July 2024; recent devices… |
 | [Safecast radiation](https://api.safecast.org/) | Safecast | live | – | – | – | CC0 | Pins appear only when a reading inside the city is recent. A city that rejects this source replaces the record. |
 | [Caltrans District 5 lane closures](https://cwwp2.dot.ca.gov/documentation/lcs/lcs.htm) | Caltrans Commercial Wholesale Web Portal | live | – | – | – | Caltrans CWWP2 open data; credit Caltrans | Planned and current lane closures, not CHP collisions. The district file is about a megabyte. |
 | [Buoys and coastal stations](https://www.ndbc.noaa.gov/docs/) | NOAA NDBC | live | – | – | – | US Government work, public domain | Wave height is not always in the latest-obs row; the adapter then reads the station file. MEYC1 is skipped as the tide gauge. |
