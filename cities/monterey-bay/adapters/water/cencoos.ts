@@ -1,12 +1,11 @@
+import { erddapTable, lastFinite } from '@twinfile/feeds';
 import { defineAdapter, ts } from '../../../../server/src/core/adapter.ts';
 import { readings } from '../../../../server/src/adapters/env/_readings.ts';
 import type { Entity } from '../../../../shared/model.ts';
-import { enc, erddapRows, lastNum } from './_erddap.ts';
 
-const BASE = 'https://erddap.cencoos.org/erddap/tabledap';
 const MAX_AGE = 36 * 3600e3;
 
-type Spec = { id: string; dataset: string; label: string; lat: number; lon: number; kind: 'buoy' | 'sensor'; vars: [string, string, string, ((v: number) => number)?][]; page: string };
+type Spec = { id: string; dataset: string; label: string; lat: number; lon: number; kind: 'buoy' | 'sensor'; vars: [string, string, string][]; page: string };
 
 /** Live CeNCOOS stations: aquarium intake, MBARI OA1 off Cannery Row, and M1 in the bay. */
 const STATIONS: Spec[] = [
@@ -50,27 +49,34 @@ const plausible = (name: string, v: number) => {
   return true;
 };
 
+async function table(dataset: string, columns: string[], days: number) {
+  const since = new Date(Date.now() - days * 864e5).toISOString();
+  return erddapTable({ dataset, columns, since, timeoutMs: 40_000 }).catch(() => []);
+}
+
 export default defineAdapter({
   id: 'cencoos-water',
   intervalMs: 20 * 60e3,
   async poll(ctx) {
     const out: Entity[] = [];
     for (const s of STATIONS) {
-      const keys = ['time', ...s.vars.map((v) => v[0])].join(',');
-      const pull = async (days: number) => {
-        const since = new Date(Date.now() - days * 864e5).toISOString();
-        return ctx.text(`${BASE}/${s.dataset}.csv?` + enc(`${keys}&time>=${since}`), { timeoutMs: 40_000 }).catch(() => '');
-      };
+      const columns = ['time', ...s.vars.map((v) => v[0])];
       // ERDDAP refuses now-2days when its published time_coverage_end lags the rows it still serves.
-      let text = await pull(2); if (!text) text = await pull(7);
-      const rows = text ? erddapRows(text) : []; if (!rows.length) continue;
-      const pairs: [string, number | undefined, string][] = []; let newest = 0;
+      let rows = await table(s.dataset, columns, 2);
+      if (!rows.length) rows = await table(s.dataset, columns, 7);
+      if (!rows.length) continue;
+      const pairs: [string, number | undefined, string][] = [];
+      let newest = 0;
       for (const [key, name, unit] of s.vars) {
-        const hit = lastNum(rows, key); if (!hit || !plausible(name, hit.v)) continue;
-        const t = ts(hit.t); if (!t || Date.now() - t > MAX_AGE) continue;
-        pairs.push([name, hit.v, unit]); newest = Math.max(newest, t);
+        const hit = lastFinite(rows, key);
+        if (!hit || !plausible(name, hit.v)) continue;
+        const t = ts(hit.t);
+        if (!t || Date.now() - t > MAX_AGE) continue;
+        pairs.push([name, hit.v, unit]);
+        newest = Math.max(newest, t);
       }
-      const rd = readings(pairs); if (!rd.length || !newest) continue;
+      const rd = readings(pairs);
+      if (!rd.length || !newest) continue;
       out.push({
         id: 'cencoos-water:' + s.id, kind: s.kind, source: 'cencoos-water', basis: 'observed',
         label: s.label, lat: s.lat, lon: s.lon, t: newest,

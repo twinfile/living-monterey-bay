@@ -21,6 +21,9 @@ offered under the [Open Database License 1.0](https://opendatacommons.org/licens
 | NOAA CO-OPS, NDBC, NWS, USGS | US Government work, public domain |
 | CeNCOOS, MBARI, Monterey Bay Aquarium | Open data with attribution |
 | California Beach Watch | Open Data Commons Attribution License |
+| MST and Santa Cruz Metro | Public GTFS and GTFS-realtime; credit the agency |
+| Santa Cruz BCycle | GBFS; credit Santa Cruz BCycle |
+| Caltrans District 5 | Caltrans CWWP2 open data; credit Caltrans |
 | Open Waters AIS (ships) | Free for personal use; commercial use by arrangement. Credit Open Waters AIS (openwaters.io/ais) and, for partner data, AISHub (aishub.net). Volunteer-receiver data is CC0 and the aggregate ODbL. Not for navigation. |
 | iNaturalist | Observations carry their observers' licenses; only facts and links are shown |
 | Venue coordinates | From OpenStreetMap (ODbL) |
