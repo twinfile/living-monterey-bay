@@ -37,7 +37,11 @@
     },
     "alerts": { "zones": ["CAZ529", "CAZ530", "CAC053", "CAC087"], "office": "mtr", "stormOffices": ["MTR"] },
     "space": { "auroraKp": 7 },
-    "holidays": { "country": "US", "counties": ["US-CA"] }
+    "holidays": { "country": "US", "counties": ["US-CA"] },
+    "internet": {
+      "ioda": { "entityType": "country", "entityCode": "US", "name": "United States" },
+      "cloudflare": { "location": "US", "match": "Monterey|Santa Cruz|Carmel|Salinas" }
+    }
   },
   "transit": [
     { "id": "mst", "name": "Monterey-Salinas Transit" },
