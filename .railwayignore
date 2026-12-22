@@ -1,0 +1,11 @@
+.geo/
+node_modules/
+web/public/
+dist/
+data/
+release/
+.env
+.env.*
+*.db
+*.db-*
+.DS_Store
