@@ -1,9 +1,11 @@
 import type { Rule } from '../../server/src/intel/engine.ts';
 
+const F = (c: number) => Math.round(c * 1.8 + 32);
+
 export const RULES: Rule[] = [
   { id: 'weather', run(c) {
     const w = c.env('weather');
-    if (w?.tempC != null && (w.gustMps ?? 0) > 13.4) c.emit({ id: 'wind', kind: 'weather', text: `${Math.round(w.tempC)}°C with gusts to ${Math.round(w.gustMps * 2.237)} mph at Monterey Regional.`, certainty: 'observed', lat: 36.5868, lon: -121.8442, weight: 0.55, sources: ['weather-now'] });
+    if (w?.tempC != null && (w.gustMps ?? 0) > 13.4) c.emit({ id: 'wind', kind: 'weather', text: `${F(w.tempC)}° with gusts to ${Math.round(w.gustMps * 2.237)} mph at Monterey Regional.`, certainty: 'observed', lat: 36.5868, lon: -121.8442, weight: 0.55, sources: ['weather-now'] });
   } },
   { id: 'alerts', run(c) {
     const alerts = c.events('weather-alert').filter((e) => e.source === 'nws-alerts' && e.severity >= 2 && (!e.end || e.end > c.now));

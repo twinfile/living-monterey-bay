@@ -16,12 +16,12 @@ describe('time', () => {
 describe('feeds', () => {
   it('loads tide, buoy and water-quality adapters', async () => {
     const ids = (await loadAdapters()).map((a) => a.id);
-    expect(ids).toEqual(expect.arrayContaining(['tide-monterey', 'ndbc', 'usgs-water', 'cencoos-water', 'ca-beaches', 'venues', 'nws-alerts', 'weather-now']));
+    expect(ids).toEqual(expect.arrayContaining(['tide-monterey', 'ndbc', 'usgs-water', 'cencoos-water', 'ca-beaches', 'venues', 'nws-alerts', 'weather-now', 'transit-mst', 'transit-scmtd', 'santa-cruz-bikes', 'caltrans-lcs', 'storm-reports']));
     expect(ids.filter((id) => /boston|mbta|london|tfl|santander|seattle/i.test(id))).toEqual([]);
   });
   it('describes every local feed in the registry', () => {
     const ids = new Set(loadRegistry().map((r) => r.id));
-    expect(['tide-monterey', 'ndbc', 'usgs-water', 'cencoos-water', 'ca-beaches', 'venues'].filter((id) => !ids.has(id))).toEqual([]);
+    expect(['tide-monterey', 'ndbc', 'usgs-water', 'cencoos-water', 'ca-beaches', 'venues', 'transit-mst', 'transit-scmtd', 'santa-cruz-bikes', 'caltrans-lcs'].filter((id) => !ids.has(id))).toEqual([]);
   });
   it('keeps the offshore buoy box wider than the city streets', () => {
     expect(SEA.west).toBeLessThan(-122.4);

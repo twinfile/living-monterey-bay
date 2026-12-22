@@ -142,5 +142,101 @@
     },
     "limitations": "Points only. No live occupancy or ticket feed.",
     "adapter": "cities/monterey-bay/adapters/culture/venues.ts"
+  },
+  {
+    "id": "transit-mst",
+    "name": "Monterey-Salinas Transit",
+    "provider": "Monterey-Salinas Transit",
+    "category": "transit",
+    "docs": "https://mst.org/developer-resources/",
+    "endpoint": "https://gtfs.mst.org/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+    "dataType": "GTFS-realtime vehicle positions",
+    "coverage": "MST routes that enter the bay bounds",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "not published; polled every 15 s",
+    "updateFrequency": "seconds",
+    "observedLatency": null,
+    "license": "MST public GTFS-realtime; credit Monterey-Salinas Transit",
+    "class": "live",
+    "status": "integrated",
+    "tested": {
+      "at": "2026-12-22",
+      "result": "HTTP 200, protobuf vehicle positions, 4930 bytes, 51 vehicles."
+    },
+    "limitations": "Vehicles older than 10 minutes are dropped. Route names come from the static GTFS zip.",
+    "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+  },
+  {
+    "id": "transit-scmtd",
+    "name": "Santa Cruz Metro",
+    "provider": "Santa Cruz Metropolitan Transit District",
+    "category": "transit",
+    "docs": "https://developer.scmetro.org/",
+    "endpoint": "https://rt.scmetro.org/gtfsrt/vehicles",
+    "dataType": "GTFS-realtime vehicle positions",
+    "coverage": "Santa Cruz Metro routes that enter the bay bounds",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "not published; polled every 15 s",
+    "updateFrequency": "seconds",
+    "observedLatency": null,
+    "license": "SCMTD public GTFS-realtime; credit Santa Cruz Metro",
+    "class": "live",
+    "status": "integrated",
+    "tested": {
+      "at": "2026-12-22",
+      "result": "HTTP 200, protobuf vehicle positions, 3753 bytes, 62 vehicles."
+    },
+    "limitations": "Vehicles older than 10 minutes are dropped. Route names come from the static GTFS zip.",
+    "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+  },
+  {
+    "id": "santa-cruz-bikes",
+    "name": "Santa Cruz BCycle docks",
+    "provider": "Santa Cruz BCycle",
+    "category": "transit",
+    "docs": "https://santacruz.bcycle.com/",
+    "endpoint": "https://gbfs.bcycle.com/1/bcycle_santacruz/station_status.json",
+    "dataType": "GBFS 1.1 JSON",
+    "coverage": "BCycle stations inside the bay bounds, mostly Santa Cruz and UCSC",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "not published; polled every 60 s",
+    "updateFrequency": "about a minute",
+    "observedLatency": null,
+    "license": "BCycle GBFS; credit Santa Cruz BCycle",
+    "class": "live",
+    "status": "integrated",
+    "tested": {
+      "at": "2026-12-22",
+      "result": "68 stations in the regional feed; 58 fell inside the bay bounds."
+    },
+    "limitations": "The Monterey Peninsula has no BCycle docks in this feed.",
+    "adapter": "cities/monterey-bay/adapters/transit/bikes.ts"
+  },
+  {
+    "id": "caltrans-lcs",
+    "name": "Caltrans District 5 lane closures",
+    "provider": "Caltrans Commercial Wholesale Web Portal",
+    "category": "roads",
+    "docs": "https://cwwp2.dot.ca.gov/documentation/lcs/lcs.htm",
+    "endpoint": "https://cwwp2.dot.ca.gov/data/d5/lcs/lcsStatusD05.json",
+    "dataType": "JSON",
+    "coverage": "District 5 closures clipped to the bay, including SR-1",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "file updates every 5 min",
+    "updateFrequency": "5 min",
+    "observedLatency": null,
+    "license": "Caltrans CWWP2 open data; credit Caltrans",
+    "class": "live",
+    "status": "integrated",
+    "tested": {
+      "at": "2026-12-22",
+      "result": "District 5 JSON listed 341 records; 84 begin-points fell in the bay bounds, many duplicate closure IDs."
+    },
+    "limitations": "Planned and current lane closures, not CHP collisions. The district file is about a megabyte.",
+    "adapter": "cities/monterey-bay/adapters/civic/caltrans-lcs.ts"
   }
 ]

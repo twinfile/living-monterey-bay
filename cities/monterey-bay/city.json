@@ -26,11 +26,23 @@
   "feeds": {
     "weather": {
       "station": "KMRY",
+      "climateStation": "KMRY",
+      "climateLabel": "Monterey Regional",
+      "normalsStation": "KMRY",
+      "normalsLabel": "Monterey Regional (NWS climate record)",
+      "recordsFromYear": 1968,
+      "airnow": { "state": "CA", "areas": ["Monterey Peninsula", "Santa Cruz", "Salinas", "Carmel Valley"], "label": "Monterey Bay" },
+      "airSource": "EPA AirNow (Monterey Bay), with CAMS model concentrations via Open-Meteo",
       "radar": { "west": -122.70, "south": 36.05, "east": -121.20, "north": 37.20 }
     },
+    "alerts": { "zones": ["CAZ529", "CAZ530", "CAC053", "CAC087"], "office": "mtr", "stormOffices": ["MTR"] },
     "space": { "auroraKp": 7 },
     "holidays": { "country": "US", "counties": ["US-CA"] }
   },
+  "transit": [
+    { "id": "mst", "name": "Monterey-Salinas Transit" },
+    { "id": "scmtd", "name": "Santa Cruz Metro" }
+  ],
   "units": "us",
   "seasons": "evergreen",
   "view": {
@@ -76,9 +88,10 @@
       ["Open-Meteo", "https://open-meteo.com/"], " (CC BY 4.0). Water quality: ",
       ["CeNCOOS", "https://www.cencoos.org/"], ", MBARI, Monterey Bay Aquarium, ",
       ["California Beach Watch", "https://www.waterboards.ca.gov/water_issues/programs/beaches/"],
-      ". Science: ", ["iNaturalist", "https://www.inaturalist.org/"], ", CelesTrak, NASA FIRMS, Safecast, NOAA SWPC. "
+      ". Transit: MST, Santa Cruz Metro, Santa Cruz BCycle. Roads: Caltrans. Science: ", ["iNaturalist", "https://www.inaturalist.org/"], ", CelesTrak, NASA FIRMS, Safecast, NOAA SWPC. "
     ],
     "standing": "An independent experiment. Not affiliated with or endorsed by NOAA, MBARI, the Monterey Bay Aquarium or any data provider. Not for navigation, safety or swimming decisions.",
+    "bikeshare": "BCycle",
     "layerOn": { "air-sensors": true }
   },
   "repo": "https://github.com/twinfile/living-monterey-bay"

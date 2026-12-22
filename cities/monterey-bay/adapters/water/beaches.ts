@@ -1,22 +1,18 @@
+import { ckanDatastoreSearch, SOURCES } from '@twinfile/feeds';
 import { defineAdapter, ts } from '../../../../server/src/core/adapter.ts';
 import { readings } from '../../../../server/src/adapters/env/_readings.ts';
 import { inBounds, type CityEvent, type Entity } from '../../../../shared/model.ts';
 
-const CKAN = 'https://publish.data.ca.gov/api/3/action/datastore_search';
-const ADVISORY = 'd5cd6a23-829c-426d-a63e-689a55a3db9c';
-const SAMPLE = '7bd961cf-abe4-433b-8033-378161237ff3';
-const STATIONS = '98e628ff-d012-4982-ad32-b9f9ad8ab524';
 const COUNTIES = ['Monterey', 'Santa Cruz'] as const;
-const PAGE = 'https://www.waterboards.ca.gov/water_issues/programs/beaches/';
+const PAGE = SOURCES.caBeaches.page;
 const DAY = 864e5;
 
 type Rec = Record<string, unknown>;
-const q = (resource: string, county: string, sort: string, limit: number) =>
-  `${CKAN}?resource_id=${resource}&limit=${limit}&sort=${encodeURIComponent(sort)}&filters=${encodeURIComponent(JSON.stringify({ County: county }))}`;
-
 const num = (v: unknown) => { const n = typeof v === 'number' ? v : +String(v ?? ''); return Number.isFinite(n) ? n : undefined; };
-const day = (v: unknown) => { const t = ts(String(v ?? '').slice(0, 10)); return t; };
+const day = (v: unknown) => ts(String(v ?? '').slice(0, 10));
 const dummy = (name: string) => /^All_/i.test(name);
+const pull = (resource: string, county: string, sort: string, limit: number) =>
+  ckanDatastoreSearch({ resource, filters: { County: county }, sort, limit, timeoutMs: 45_000 });
 
 /** County beach postings and the latest bacteria samples from California Beach Watch. */
 export default defineAdapter({
@@ -30,17 +26,17 @@ export default defineAdapter({
 
     for (const county of COUNTIES) {
       const [stn, adv, bac] = await Promise.all([
-        ctx.json<{ result?: { records?: Rec[] } }>(q(STATIONS, county, 'Station_id asc', 80), { timeoutMs: 40_000 }),
-        ctx.json<{ result?: { records?: Rec[] } }>(q(ADVISORY, county, 'DateofAdvisory desc', 80), { timeoutMs: 40_000 }),
-        ctx.json<{ result?: { records?: Rec[] } }>(q(SAMPLE, county, 'SampleDate desc', 200), { timeoutMs: 45_000 }),
+        pull(SOURCES.caBeaches.stations, county, 'Station_id asc', 80),
+        pull(SOURCES.caBeaches.advisories, county, 'DateofAdvisory desc', 80),
+        pull(SOURCES.caBeaches.samples, county, 'SampleDate desc', 200),
       ]);
-      for (const r of stn.result?.records ?? []) {
+      for (const r of stn as Rec[]) {
         const id = num(r.Station_id), lat = num(r.Station_UpperLat), lon = num(r.Station_UpperLon);
         const name = String(r.Station_Name ?? ''), beach = String(r.Beach_Name || r.Station_Description || name);
         if (id == null || lat == null || lon == null || dummy(name) || dummy(beach) || !inBounds(lat, lon, 0.05)) continue;
         stations.set(id, { name, beach, lat, lon });
       }
-      for (const r of bac.result?.records ?? []) {
+      for (const r of bac as Rec[]) {
         const id = num(r.Station_id), lat = num(r.Station_UpperLat), lon = num(r.Station_UpperLon), t = day(r.SampleDate);
         const name = String(r.Station_Name ?? ''), beach = String(r.Beach_Name || r.Station_Description || name);
         if (id == null || lat == null || lon == null || !t || dummy(name) || dummy(beach) || !inBounds(lat, lon, 0.05)) continue;
@@ -52,7 +48,7 @@ export default defineAdapter({
         if (t >= cur.t && !cur.r.some((x) => x[0] === param)) cur.r.push([param, value, unit]);
         cur.t = Math.max(cur.t, t); samples.set(id, cur);
       }
-      for (const r of adv.result?.records ?? []) {
+      for (const r of adv as Rec[]) {
         const start = day(r.DateofAdvisory); if (!start) continue;
         const opened = r.DateOpened ? day(r.DateOpened) : undefined;
         const live = !opened;
