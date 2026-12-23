@@ -119,7 +119,7 @@ describe('geometry', () => {
 });
 
 describe('city frame', () => {
-  it('covers the bay from Carmel to Santa Cruz', () => {
+  it.skipIf(CITY.id !== 'monterey-bay')('covers the bay from Carmel to Santa Cruz', () => {
     const { south, west, north, east } = CITY.bounds;
     const inside = (lat: number, lon: number) => lat >= south && lat <= north && lon >= west && lon <= east;
     expect(inside(36.5553, -121.9233)).toBe(true);
