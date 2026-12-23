@@ -1,0 +1,164 @@
+twinfile: 1
+kind: city
+id: monterey-bay
+name: Monterey Bay
+title: Living Monterey Bay
+region: Monterey Bay, from Santa Cruz to Carmel
+description: A miniature Monterey Bay that runs on live tides, buoys and water quality, from Carmel to Santa Cruz.
+from: twinfile/us-city:0.1.0
+repo: https://github.com/twinfile/living-monterey-bay
+place:
+  tz: America/Los_Angeles
+  units: us
+  seasons: evergreen
+  center: { lat: 36.62, lon: -121.9 }
+  bounds: { south: 36.2423, west: -122.3701, north: 37.08, east: -121.39 }
+  sea: [36.2, -122.5, 37.05, -121.4]
+  air: { lat: 36.59, lon: -121.84, nm: 40 }
+  airport:
+    icao: KMRY
+    iata: MRY
+    name: Monterey Regional
+    center: { lat: 36.5868, lon: -121.8442 }
+    groundM: 78
+    geoidM: -34.26
+    runways:
+      - ["10L", 36.588582, -121.844634, "28R", 36.584857, -121.833633]
+      - ["10R", 36.590876, -121.855834, "28L", 36.583254, -121.833297]
+bake:
+  osm: https://download.geofabrik.de/north-america/us/california/norcal/norcal-latest.osm.pbf
+  gtfs: []
+  landmarks:
+    - match: Monterey Bay Aquarium
+      style: civic
+      tint: 2
+    - match: Cannery Row
+      style: industrial
+      tint: 1
+    - match: Santa Cruz Beach Boardwalk|Giant Dipper
+      style: structure
+      tint: 4
+    - match: Point Pinos Lighthouse
+      style: civic
+      tint: 1
+feeds:
+  weather:
+    station: KMRY
+    climateStation: KMRY
+    climateLabel: Monterey Regional
+    normalsStation: KMRY
+    normalsLabel: Monterey Regional (NWS climate record)
+    recordsFromYear: 1968
+    airnow:
+      state: CA
+      areas:
+        - Monterey Peninsula
+        - Santa Cruz
+        - Salinas
+        - Carmel Valley
+      label: Monterey Bay
+    airSource: EPA AirNow (Monterey Bay), with CAMS model concentrations via Open-Meteo
+    radar: { south: 36.05, west: -122.7, north: 37.2, east: -121.2 }
+  alerts:
+    zones:
+      - CAZ529
+      - CAZ530
+      - CAC053
+      - CAC087
+    office: mtr
+  space:
+    auroraKp: 7
+  holidays:
+    country: US
+    counties:
+      - US-CA
+  internet:
+    ioda:
+      entityType: country
+      entityCode: US
+      name: United States
+    cloudflare:
+      location: US
+      match: Monterey|Santa Cruz|Carmel|Salinas
+  storm-reports:
+    offices:
+      - MTR
+  water:
+    capability: tide
+    station: "9413450"
+  bikes:
+    capability: bike-stations
+    system: santaCruzBcycle
+    name: Santa Cruz BCycle
+transit:
+  - id: mst
+    name: Monterey-Salinas Transit
+  - id: scmtd
+    name: Santa Cruz Metro
+venues:
+  - { id: aquarium, name: "Monterey Bay Aquarium", kind: landmark, lat: 36.6181, lon: -121.9015 }
+  - { id: cannery-row, name: "Cannery Row", kind: landmark, lat: 36.6177, lon: -121.9016 }
+  - { id: fishermans-wharf, name: "Fisherman's Wharf", kind: landmark, lat: 36.6044, lon: -121.8906 }
+  - { id: lovers-point, name: "Lovers Point", kind: landmark, lat: 36.6256, lon: -121.9164 }
+  - { id: point-pinos, name: "Point Pinos Lighthouse", kind: landmark, lat: 36.6333, lon: -121.9339 }
+  - { id: elkhorn-slough, name: "Elkhorn Slough", kind: landmark, lat: 36.817, lon: -121.738 }
+  - { id: santa-cruz-wharf, name: "Santa Cruz Municipal Wharf", kind: landmark, lat: 36.9603, lon: -122.017 }
+  - { id: boardwalk, name: "Santa Cruz Beach Boardwalk", kind: landmark, lat: 36.9641, lon: -122.0176 }
+view:
+  open: { x: 400, z: 1800, dist: 7800, az: 328, tilt: 28 }
+  openPhone: { x: 400, z: 1900, dist: 9800, az: 328, tilt: 32 }
+places:
+  - { name: "Monterey Harbor", x: 984, z: 1665, dist: 2800, az: 330, tilt: 30 }
+  - { name: "Whole bay", x: -800, z: -8000, dist: 75000, az: 10, tilt: 48 }
+  - { name: "Cannery Row", x: -143, z: 255, dist: 2200, az: 300, tilt: 28 }
+  - { name: "Monterey Bay Aquarium", x: -134, z: 211, dist: 1800, az: 290, tilt: 28 }
+  - { name: "Pacific Grove", x: -1485, z: 255, dist: 2600, az: 20, tilt: 30 }
+  - { name: Carmel, x: -2084, z: 7191, dist: 3200, az: 20, tilt: 30 }
+  - { name: "Moss Landing", x: 10144, z: -20463, dist: 4200, az: 200, tilt: 28 }
+  - { name: "Elkhorn Slough", x: 14491, z: -21861, dist: 4800, az: 210, tilt: 28 }
+  - { name: "Santa Cruz", x: -11700, z: -39295, dist: 5200, az: 160, tilt: 30 }
+  - { name: "Santa Cruz Wharf", x: -10466, z: -37763, dist: 2400, az: 180, tilt: 26 }
+labels:
+  water:
+    - ["Monterey Bay", -4000, -12000, 80]
+    - ["Pacific Ocean", -22000, -4000, 90]
+    - ["Carmel Bay", -2800, 8200, 24]
+    - ["Elkhorn Slough", 15000, -22000, 18]
+text:
+  picture: Monterey Harbor, Cannery Row and the bay as a 3D miniature
+  searchHint: Try “Aquarium”, “46042”, “Cannery Row”, “tide” or “Lovers Point”.
+  more:
+    - Click a buoy for waves, wind and water temperature from NOAA and MBARI.
+    - The harbor card follows the NOAA tide gauge at Monterey; the water in the scene rises and falls with that tide.
+    - Water quality comes from the Monterey Bay Aquarium seawater intake, the OA1 buoy off Cannery Row, USGS gauges, and California beach samples.
+    - Beach postings and bacteria results are published by the State Water Board; county sampling can lag the live sensors.
+  buildingCore: "Footprint and height: OpenStreetMap and Overture Maps"
+  buildingRest: "Footprint: OpenStreetMap and Overture. Height from mapped values or estimated from the kind of building"
+  form: City form is open map and elevation data; colors, windows and trees are stylized.
+  credits:
+    - "City form: "
+    - - OpenStreetMap contributors
+      - https://www.openstreetmap.org/copyright
+    - ", Overture Maps Foundation, Terrain Tiles. Aircraft: "
+    - - adsb.fi
+      - https://adsb.fi/
+    - " and "
+    - - adsb.lol
+      - https://adsb.lol/
+    - " (ODbL). Weather, tides and buoys: NOAA, NWS, USGS, "
+    - - Open-Meteo
+      - https://open-meteo.com/
+    - " (CC BY 4.0). Water quality: "
+    - - CeNCOOS
+      - https://www.cencoos.org/
+    - ", MBARI, Monterey Bay Aquarium, "
+    - - California Beach Watch
+      - https://www.waterboards.ca.gov/water_issues/programs/beaches/
+    - ". Transit: MST, Santa Cruz Metro, Santa Cruz BCycle. Roads: Caltrans. Science: "
+    - - iNaturalist
+      - https://www.inaturalist.org/
+    - ", CelesTrak, NASA FIRMS, Safecast, NOAA SWPC. "
+  standing: An independent experiment. Not affiliated with or endorsed by NOAA, MBARI, the Monterey Bay Aquarium or any data provider. Not for navigation, safety or swimming decisions.
+  bikeshare: BCycle
+  layerOn:
+    air-sensors: true

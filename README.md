@@ -6,6 +6,15 @@ Part of [Living World](https://world.pja.fyi), a globe of places other people ha
 
 **Build your own city:** [Start a city](docs/NEW_CITY.md). One folder holds the place; the worldwide bake builds its map from open data.
 
+![Monterey Harbor, Cannery Row and the bay as a 3D miniature](docs/media/skyline.jpg)
+
+| | |
+|---|---|
+| ![Monterey after dark](docs/media/night.jpg) | ![Monterey Harbor](docs/media/harbor.jpg) |
+| ![Monterey Bay Aquarium and Cannery Row](docs/media/aquarium.jpg) | ![Fog preview over the harbor](docs/media/fog.jpg) |
+| ![Cannery Row](docs/media/cannery.jpg) | ![Carmel Bay](docs/media/carmel.jpg) |
+| ![Monterey Bay from Carmel to Santa Cruz](docs/media/whole.jpg) | ![Santa Cruz Wharf](docs/media/wharf.jpg) |
+
 ## What it does
 
 - **A real place.** Buildings, streets, rail, Monterey Harbor, Cannery Row, Pacific Grove, Carmel, Moss Landing, Elkhorn Slough and Santa Cruz come from OpenStreetMap, Overture Maps and open elevation tiles, baked for the bay from Carmel to Santa Cruz.
