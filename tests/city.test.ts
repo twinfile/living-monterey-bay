@@ -118,6 +118,16 @@ describe('geometry', () => {
   it('gives every switchable event a layer', () => { expect(layerOfEvent({ kind: 'sports', source: 'x' } as any)?.id).toBe('sports'); expect(new Set(LAYERS.map((l) => l.id)).size).toBe(LAYERS.length); });
 });
 
+describe('city frame', () => {
+  it('covers the bay from Carmel to Santa Cruz', () => {
+    const { south, west, north, east } = CITY.bounds;
+    const inside = (lat: number, lon: number) => lat >= south && lat <= north && lon >= west && lon <= east;
+    expect(inside(36.5553, -121.9233)).toBe(true);
+    expect(inside(36.9603, -122.017)).toBe(true);
+    expect(inside(37.02516, -122.0295)).toBe(true);
+  });
+});
+
 const city = tilesDir();
 // only when tiles are installed, and only if they are this city's
 describe.skipIf(!existsSync(city + '/meta.json') || tilesCity() !== CITY.id)('baked city', () => {

@@ -2,9 +2,25 @@
   "osm": "https://download.geofabrik.de/north-america/us/california/norcal/norcal-latest.osm.pbf",
   "gtfs": [],
   "landmarks": [
-    ["Monterey Bay Aquarium", "civic", 2],
-    ["Cannery Row", "industrial", 1],
-    ["Santa Cruz Beach Boardwalk|Giant Dipper", "structure", 4],
-    ["Point Pinos Lighthouse", "civic", 1]
+    [
+      "Monterey Bay Aquarium",
+      "civic",
+      2
+    ],
+    [
+      "Cannery Row",
+      "industrial",
+      1
+    ],
+    [
+      "Santa Cruz Beach Boardwalk|Giant Dipper",
+      "structure",
+      4
+    ],
+    [
+      "Point Pinos Lighthouse",
+      "civic",
+      1
+    ]
   ]
 }

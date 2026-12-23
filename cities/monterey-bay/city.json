@@ -6,10 +6,27 @@
   "region": "Monterey Bay, from Santa Cruz to Carmel",
   "description": "A miniature Monterey Bay that runs on live tides, buoys and water quality, from Carmel to Santa Cruz.",
   "tz": "America/Los_Angeles",
-  "center": { "lat": 36.62, "lon": -121.9 },
-  "bounds": { "south": 36.2423, "west": -122.3701, "north": 36.9977, "east": -121.4299 },
-  "sea": [36.20, -122.50, 37.05, -121.40],
-  "air": { "lat": 36.59, "lon": -121.84, "nm": 40 },
+  "center": {
+    "lat": 36.62,
+    "lon": -121.9
+  },
+  "bounds": {
+    "south": 36.2423,
+    "west": -122.3701,
+    "north": 37.03,
+    "east": -121.4299
+  },
+  "sea": [
+    36.2,
+    -122.5,
+    37.05,
+    -121.4
+  ],
+  "air": {
+    "lat": 36.59,
+    "lon": -121.84,
+    "nm": 40
+  },
   "airport": {
     "icao": "KMRY",
     "iata": "MRY",
@@ -19,8 +36,22 @@
     "groundM": 78,
     "geoidM": -34.26,
     "runways": [
-      ["10L", 36.588582, -121.844634, "28R", 36.584857, -121.833633],
-      ["10R", 36.590876, -121.855834, "28L", 36.583254, -121.833297]
+      [
+        "10L",
+        36.588582,
+        -121.844634,
+        "28R",
+        36.584857,
+        -121.833633
+      ],
+      [
+        "10R",
+        36.590876,
+        -121.855834,
+        "28L",
+        36.583254,
+        -121.833297
+      ]
     ]
   },
   "feeds": {
@@ -31,46 +62,213 @@
       "normalsStation": "KMRY",
       "normalsLabel": "Monterey Regional (NWS climate record)",
       "recordsFromYear": 1968,
-      "airnow": { "state": "CA", "areas": ["Monterey Peninsula", "Santa Cruz", "Salinas", "Carmel Valley"], "label": "Monterey Bay" },
+      "airnow": {
+        "state": "CA",
+        "areas": [
+          "Monterey Peninsula",
+          "Santa Cruz",
+          "Salinas",
+          "Carmel Valley"
+        ],
+        "label": "Monterey Bay"
+      },
       "airSource": "EPA AirNow (Monterey Bay), with CAMS model concentrations via Open-Meteo",
-      "radar": { "west": -122.70, "south": 36.05, "east": -121.20, "north": 37.20 }
+      "radar": {
+        "south": 36.05,
+        "west": -122.7,
+        "north": 37.2,
+        "east": -121.2
+      }
     },
-    "alerts": { "zones": ["CAZ529", "CAZ530", "CAC053", "CAC087"], "office": "mtr", "stormOffices": ["MTR"] },
-    "space": { "auroraKp": 7 },
-    "holidays": { "country": "US", "counties": ["US-CA"] },
+    "alerts": {
+      "zones": [
+        "CAZ529",
+        "CAZ530",
+        "CAC053",
+        "CAC087"
+      ],
+      "office": "mtr",
+      "stormOffices": [
+        "MTR"
+      ]
+    },
+    "space": {
+      "auroraKp": 7
+    },
+    "holidays": {
+      "country": "US",
+      "counties": [
+        "US-CA"
+      ]
+    },
     "internet": {
-      "ioda": { "entityType": "country", "entityCode": "US", "name": "United States" },
-      "cloudflare": { "location": "US", "match": "Monterey|Santa Cruz|Carmel|Salinas" }
+      "ioda": {
+        "entityType": "country",
+        "entityCode": "US",
+        "name": "United States"
+      },
+      "cloudflare": {
+        "location": "US",
+        "match": "Monterey|Santa Cruz|Carmel|Salinas"
+      }
     }
   },
   "transit": [
-    { "id": "mst", "name": "Monterey-Salinas Transit" },
-    { "id": "scmtd", "name": "Santa Cruz Metro" }
+    {
+      "id": "mst",
+      "name": "Monterey-Salinas Transit"
+    },
+    {
+      "id": "scmtd",
+      "name": "Santa Cruz Metro"
+    }
   ],
   "units": "us",
   "seasons": "evergreen",
   "view": {
-    "open": { "x": 400, "z": 1800, "dist": 7800, "az": 328, "tilt": 28 },
-    "openPhone": { "x": 400, "z": 1900, "dist": 9800, "az": 328, "tilt": 32 }
+    "open": {
+      "x": 400,
+      "z": 1800,
+      "dist": 7800,
+      "az": 328,
+      "tilt": 28
+    },
+    "openPhone": {
+      "x": 400,
+      "z": 1900,
+      "dist": 9800,
+      "az": 328,
+      "tilt": 32
+    }
   },
   "places": [
-    ["Monterey Harbor", { "x": 984, "z": 1665, "dist": 2800, "az": 330, "tilt": 30 }],
-    ["Whole bay", { "x": -800, "z": -8000, "dist": 72000, "az": 10, "tilt": 48 }],
-    ["Cannery Row", { "x": -143, "z": 255, "dist": 2200, "az": 300, "tilt": 28 }],
-    ["Monterey Bay Aquarium", { "x": -134, "z": 211, "dist": 1800, "az": 290, "tilt": 28 }],
-    ["Pacific Grove", { "x": -1485, "z": 255, "dist": 2600, "az": 20, "tilt": 30 }],
-    ["Carmel", { "x": -2084, "z": 7191, "dist": 3200, "az": 20, "tilt": 30 }],
-    ["Moss Landing", { "x": 10144, "z": -20463, "dist": 4200, "az": 200, "tilt": 28 }],
-    ["Elkhorn Slough", { "x": 14491, "z": -21861, "dist": 4800, "az": 210, "tilt": 28 }],
-    ["Santa Cruz", { "x": -11700, "z": -39295, "dist": 5200, "az": 160, "tilt": 30 }],
-    ["Santa Cruz Wharf", { "x": -10466, "z": -37763, "dist": 2400, "az": 180, "tilt": 26 }]
+    [
+      "Monterey Harbor",
+      {
+        "x": 984,
+        "z": 1665,
+        "dist": 2800,
+        "az": 330,
+        "tilt": 30
+      }
+    ],
+    [
+      "Whole bay",
+      {
+        "x": -800,
+        "z": -8000,
+        "dist": 75000,
+        "az": 10,
+        "tilt": 48
+      }
+    ],
+    [
+      "Cannery Row",
+      {
+        "x": -143,
+        "z": 255,
+        "dist": 2200,
+        "az": 300,
+        "tilt": 28
+      }
+    ],
+    [
+      "Monterey Bay Aquarium",
+      {
+        "x": -134,
+        "z": 211,
+        "dist": 1800,
+        "az": 290,
+        "tilt": 28
+      }
+    ],
+    [
+      "Pacific Grove",
+      {
+        "x": -1485,
+        "z": 255,
+        "dist": 2600,
+        "az": 20,
+        "tilt": 30
+      }
+    ],
+    [
+      "Carmel",
+      {
+        "x": -2084,
+        "z": 7191,
+        "dist": 3200,
+        "az": 20,
+        "tilt": 30
+      }
+    ],
+    [
+      "Moss Landing",
+      {
+        "x": 10144,
+        "z": -20463,
+        "dist": 4200,
+        "az": 200,
+        "tilt": 28
+      }
+    ],
+    [
+      "Elkhorn Slough",
+      {
+        "x": 14491,
+        "z": -21861,
+        "dist": 4800,
+        "az": 210,
+        "tilt": 28
+      }
+    ],
+    [
+      "Santa Cruz",
+      {
+        "x": -11700,
+        "z": -39295,
+        "dist": 5200,
+        "az": 160,
+        "tilt": 30
+      }
+    ],
+    [
+      "Santa Cruz Wharf",
+      {
+        "x": -10466,
+        "z": -37763,
+        "dist": 2400,
+        "az": 180,
+        "tilt": 26
+      }
+    ]
   ],
   "labels": {
     "water": [
-      ["Monterey Bay", -4000, -12000, 80],
-      ["Pacific Ocean", -22000, -4000, 90],
-      ["Carmel Bay", -2800, 8200, 24],
-      ["Elkhorn Slough", 15000, -22000, 18]
+      [
+        "Monterey Bay",
+        -4000,
+        -12000,
+        80
+      ],
+      [
+        "Pacific Ocean",
+        -22000,
+        -4000,
+        90
+      ],
+      [
+        "Carmel Bay",
+        -2800,
+        8200,
+        24
+      ],
+      [
+        "Elkhorn Slough",
+        15000,
+        -22000,
+        18
+      ]
     ]
   },
   "text": {
@@ -86,17 +284,48 @@
     "buildingRest": "Footprint: OpenStreetMap and Overture. Height from mapped values or estimated from the kind of building",
     "form": "City form is open map and elevation data; colors, windows and trees are stylized.",
     "credits": [
-      "City form: ", ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
-      ", Overture Maps Foundation, Terrain Tiles. Aircraft: ", ["adsb.fi", "https://adsb.fi/"], " and ",
-      ["adsb.lol", "https://adsb.lol/"], " (ODbL). Weather, tides and buoys: NOAA, NWS, USGS, ",
-      ["Open-Meteo", "https://open-meteo.com/"], " (CC BY 4.0). Water quality: ",
-      ["CeNCOOS", "https://www.cencoos.org/"], ", MBARI, Monterey Bay Aquarium, ",
-      ["California Beach Watch", "https://www.waterboards.ca.gov/water_issues/programs/beaches/"],
-      ". Transit: MST, Santa Cruz Metro, Santa Cruz BCycle. Roads: Caltrans. Science: ", ["iNaturalist", "https://www.inaturalist.org/"], ", CelesTrak, NASA FIRMS, Safecast, NOAA SWPC. "
+      "City form: ",
+      [
+        "OpenStreetMap contributors",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      ", Overture Maps Foundation, Terrain Tiles. Aircraft: ",
+      [
+        "adsb.fi",
+        "https://adsb.fi/"
+      ],
+      " and ",
+      [
+        "adsb.lol",
+        "https://adsb.lol/"
+      ],
+      " (ODbL). Weather, tides and buoys: NOAA, NWS, USGS, ",
+      [
+        "Open-Meteo",
+        "https://open-meteo.com/"
+      ],
+      " (CC BY 4.0). Water quality: ",
+      [
+        "CeNCOOS",
+        "https://www.cencoos.org/"
+      ],
+      ", MBARI, Monterey Bay Aquarium, ",
+      [
+        "California Beach Watch",
+        "https://www.waterboards.ca.gov/water_issues/programs/beaches/"
+      ],
+      ". Transit: MST, Santa Cruz Metro, Santa Cruz BCycle. Roads: Caltrans. Science: ",
+      [
+        "iNaturalist",
+        "https://www.inaturalist.org/"
+      ],
+      ", CelesTrak, NASA FIRMS, Safecast, NOAA SWPC. "
     ],
     "standing": "An independent experiment. Not affiliated with or endorsed by NOAA, MBARI, the Monterey Bay Aquarium or any data provider. Not for navigation, safety or swimming decisions.",
     "bikeshare": "BCycle",
-    "layerOn": { "air-sensors": true }
+    "layerOn": {
+      "air-sensors": true
+    }
   },
   "repo": "https://github.com/twinfile/living-monterey-bay"
 }
